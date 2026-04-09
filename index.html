@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos e Condições — KTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kto-red: #da0000;
+    --kto-red-dim: #7a0000;
+    --kto-green: #00dd70;
+    --bg-base: #0a0a0a;
+    --bg-raised: #141414;
+    --bg-surface: #1a1a1a;
+    --bg-surface-hover: #222;
+    --text-primary: #e8e8e8;
+    --text-secondary: #a0a0a0;
+    --text-muted: #606060;
+    --text-dim: #444;
+    --border-subtle: #1e1e1e;
+    --border-default: #2a2a2a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 40px;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 48px 32px 48px;
+    max-width: 1120px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .hero .breadcrumb {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero .breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hero .breadcrumb a:hover { color: var(--kto-red); }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero .meta {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero .meta-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero .meta-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--kto-green);
+    flex-shrink: 0;
+  }
+
+  /* ─── LAYOUT ─── */
+  .page-layout {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    padding: 40px 32px 120px;
+    align-items: start;
+  }
+
+  /* ─── SIDEBAR TOC ─── */
+  .toc {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .toc::-webkit-scrollbar { width: 2px; }
+  .toc::-webkit-scrollbar-track { background: transparent; }
+  .toc::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 2px; }
+
+  .toc-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .toc-list {
+    list-style: none;
+    border-left: 1px solid var(--border-default);
+    padding-left: 0;
+  }
+
+  .toc-list li {
+    position: relative;
+  }
+
+  .toc-list a {
+    display: block;
+    padding: 8px 0 8px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.25s ease;
+    line-height: 1.3;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+  }
+
+  .toc-list a:hover {
+    color: var(--text-secondary);
+  }
+
+  .toc-list a.active {
+    color: var(--kto-red);
+    border-left-color: var(--kto-red);
+    font-weight: 500;
+  }
+
+  .toc-progress {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: var(--bg-raised);
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .toc-progress-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .toc-progress-bar {
+    height: 3px;
+    background: var(--border-default);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .toc-progress-fill {
+    height: 100%;
+    background: var(--kto-red);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .toc-progress-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ─── CONTENT AREA ─── */
+  .content {
+    max-width: 700px;
+    min-width: 0;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    margin: 56px 0 28px;
+    padding-left: 20px;
+    border-left: 3px solid var(--kto-red);
+    scroll-margin-top: 24px;
+  }
+
+  .section-header:first-child {
+    margin-top: 0;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .section-header .section-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ─── CLAUSES ─── */
+  .clause {
+    margin-bottom: 24px;
+    padding-left: 4px;
+  }
+
+  .clause p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+  }
+
+  .clause-number {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-right: 8px;
+    user-select: none;
+  }
+
+  .clause a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s;
+  }
+
+  .clause a:hover {
+    color: var(--kto-red);
+  }
+
+  /* ─── SUB-CLAUSES (indented group) ─── */
+  .sub-clauses {
+    margin: 16px 0 24px 12px;
+    padding: 16px 20px;
+    background: var(--bg-raised);
+    border-radius: 10px;
+    border-left: 2px solid var(--border-default);
+  }
+
+  .sub-clauses .sub-item {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    padding: 5px 0;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .sub-clauses .sub-item .clause-number {
+    font-size: 11px;
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+
+  .sub-clauses a, .callout a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.2s;
+  }
+
+  .sub-clauses a:hover, .callout a:hover {
+    color: var(--kto-red);
+  }
+
+  /* ─── DEFINITION CARDS ─── */
+  .definitions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .def-card {
+    padding: 16px 20px;
+    background: var(--bg-raised);
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+
+  .def-card:hover {
+    border-color: var(--border-default);
+    background: var(--bg-surface);
+  }
+
+  .def-term {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .def-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ─── CALLOUT BOX ─── */
+  .callout {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid;
+  }
+
+  .callout.warning {
+    background: rgba(218,0,0,0.06);
+    border-color: rgba(218,0,0,0.15);
+  }
+
+  .callout.warning .callout-title {
+    color: var(--kto-red);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .callout.warning p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .callout.info {
+    background: rgba(0,221,112,0.04);
+    border-color: rgba(0,221,112,0.12);
+  }
+
+  .callout.info .callout-title {
+    color: var(--kto-green);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .callout.info p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ─── BACK TO TOP ─── */
+  .back-to-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: all 0.3s ease;
+    z-index: 50;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: var(--kto-red);
+    border-color: var(--kto-red);
+    color: #fff;
+  }
+
+  /* ─── MOBILE TOC TRIGGER ─── */
+  .mobile-toc-btn {
+    display: none;
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--sans);
+    cursor: pointer;
+    z-index: 50;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .mobile-toc-btn:hover {
+    border-color: var(--kto-red);
+    color: var(--kto-red);
+  }
+
+  .mobile-toc-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+  }
+
+  .mobile-toc-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-raised);
+    border-top: 1px solid var(--border-default);
+    border-radius: 16px 16px 0 0;
+    padding: 24px 24px 40px;
+    z-index: 201;
+    max-height: 70vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.35s ease;
+  }
+
+  .mobile-toc-panel.open {
+    transform: translateY(0);
+  }
+
+  .mobile-toc-panel .toc-list {
+    border-left: none;
+  }
+
+  .mobile-toc-panel .toc-list a {
+    padding: 12px 0;
+    font-size: 15px;
+    border-left: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 820px) {
+    .page-layout {
+      grid-template-columns: 1fr;
+      padding: 24px 20px 100px;
+      gap: 0;
+    }
+
+    .toc { display: none; }
+    .mobile-toc-btn { display: flex; }
+
+    .hero { padding: 32px 20px; }
+    .hero h1 { font-size: 28px; }
+
+    .section-header { margin: 40px 0 20px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .content .section-header,
+  .content .clause,
+  .content .sub-clauses,
+  .content .def-card,
+  .content .callout {
+    animation: fadeUp 0.5s ease both;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="breadcrumb">
+    <a href="#">Início</a> &nbsp;/&nbsp; <a href="#">Legal</a> &nbsp;/&nbsp; Termos e Condições
+  </div>
+  <h1>Termos e<br>Condições</h1>
+  <div class="meta">
+    <div class="meta-item">
+      <span class="dot"></span>
+      Versão vigente
+    </div>
+    <div class="meta-item">Atualizado em 30 de dezembro de 2024</div>
+    <div class="meta-item">~15 min de leitura</div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="page-layout">
+
+  <!-- SIDEBAR TOC -->
+  <aside class="toc">
+    <div class="toc-label">Conteúdo</div>
+    <ul class="toc-list">
+      <li><a href="#sec-1" class="active">1. Introdução</a></li>
+      <li><a href="#sec-2">2. Sobre nós</a></li>
+      <li><a href="#sec-3">3. Definições</a></li>
+      <li><a href="#sec-4">4. Abertura de conta</a></li>
+      <li><a href="#sec-5">5. Depósitos e saques</a></li>
+      <li><a href="#sec-6">6. Apostas esportivas</a></li>
+      <li><a href="#sec-7">7. Jogos on-line</a></li>
+      <li><a href="#sec-8">8. Bônus e promoções</a></li>
+      <li><a href="#sec-9">9. Jogo responsável</a></li>
+      <li><a href="#sec-10">10. Privacidade</a></li>
+      <li><a href="#sec-11">11. Propriedade intelectual</a></li>
+      <li><a href="#sec-12">12. Disposições gerais</a></li>
+    </ul>
+    <div class="toc-progress">
+      <div class="toc-progress-label">Progresso</div>
+      <div class="toc-progress-bar">
+        <div class="toc-progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="toc-progress-text" id="progress-text">0% lido</div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- SECTION 1 -->
+    <div class="section-header" id="sec-1">
+      <h2>1. Introdução</h2>
+      <div class="section-count">8 cláusulas</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.1</span>Estes Termos e Condições ("Termos") constituem um contrato legalmente vinculante entre você e a KTO. Se você não concordar com estes Termos, não deverá acessar ou usar nossa plataforma e/ou serviços. Ao usar e/ou acessar qualquer seção deste Site e/ou serviços, ou ao abrir uma conta neste Site, você concorda em estar vinculado a:</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.2</span>Não podemos fornecer quaisquer serviços de apostas esportivas ou jogos on-line até que o processo de verificação de identidade seja concluído com sucesso. Você pode retomar o processo de registro a qualquer momento. No entanto, o acesso aos serviços permanecerá restrito até que o processo de verificação seja finalizado.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.3</span>Ao aceitar estes Termos e Condições e concluir com sucesso o processo de verificação de identidade para obter acesso aos serviços de apostas esportivas e jogos on-line, você declara que leu, compreendeu e concorda em estar vinculado ao seguinte:</p>
+    </div>
+
+    <div class="sub-clauses">
+      <div class="sub-item">
+        <span class="clause-number">1.1.1</span>
+        <span>Os Termos e Condições Gerais, nesta página.</span>
+      </div>
+      <div class="sub-item">
+        <span class="clause-number">1.1.2</span>
+        <span>A <a href="#">Política de Privacidade</a>.</span>
+      </div>
+      <div class="sub-item">
+        <span class="clause-number">1.1.3</span>
+        <span>A <a href="#">Política de Jogo Responsável</a>.</span>
+      </div>
+      <div class="sub-item">
+        <span class="clause-number">1.1.4</span>
+        <span>As <a href="#">Regras Esportivas</a>.</span>
+      </div>
+      <div class="sub-item">
+        <span class="clause-number">1.1.5</span>
+        <span>As <a href="#">Regras de Jogos On-line</a>.</span>
+      </div>
+      <div class="sub-item">
+        <span class="clause-number">1.3.6</span>
+        <span>Quaisquer outros Termos e Condições aplicáveis relacionados a quaisquer jogos, promoções, prêmios e ofertas que possam ser encontrados atualmente no Site.</span>
+      </div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.4</span>Leia atentamente os Termos antes de aceitá-los. Caso não concorde em aceitar e se vincular aos Termos, solicitamos que não registre uma conta conosco ou deixe de acessar e usar nosso Site e nossos serviços. O uso contínuo do Site e/ou dos serviços constitui sua aceitação incondicional e inequívoca dos Termos e Condições.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.5</span>Reservamo-nos o direito de recusar o registro de qualquer jogador que não aceite nossos Termos e Condições e/ou não forneça as informações necessárias para concluir o processo de verificação de identidade.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">1.6</span>Ao acessar este Site e/ou utilizar nossos serviços, você declara expressamente que não se enquadra nas Categorias Restritas, conforme definidas pela Lei nº 14.790, de 29 de dezembro de 2023. Para mais informações sobre tais categorias, consulte a Seção 4 — Abertura de Conta e Verificação.</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-title">Importante</div>
+      <p><span class="clause-number">1.7</span>É estritamente proibido acessar ou utilizar os serviços fornecidos sob estes Termos e Condições utilizando recursos, total ou parcialmente, provenientes dos programas Bolsa Família, Benefício de Prestação Continuada (LOAS) ou de qualquer outro programa governamental de assistência social similar.</p>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-header" id="sec-2">
+      <h2>2. Sobre nós</h2>
+      <div class="section-count">4 cláusulas</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">2.1</span>A KTO oferece a você um site de jogos seguro, licenciado e confiável. Nossa plataforma foi criada por especialistas do setor de apostas focados em entregar nossa visão, que é proporcionar a você a melhor experiência de jogo.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Informações da empresa</div>
+      <p>A KTO é operada pela <strong>APOLLO OPERATIONS LTDA.</strong>, inscrita no CNPJ sob o nº 54.923.003/0001-26, com endereço na Rua Venâncio Aires, 387, 6º andar, bairro Centro, na cidade de Santa Cruz do Sul/RS, CEP 96810-204, Brasil.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">2.3</span>A KTO é autorizada e regulamentada pelo Governo Brasileiro de acordo com a Portaria SPA/MF nº 2.093, de 30 de dezembro de 2024 da Secretaria de Prêmios e Apostas ("SPA") do Ministério da Fazenda.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">2.4</span>Ao longo destes Termos e Condições, sempre que mencionarmos "KTO.bet.br", "KTO", "nós" e "nosso", estaremos nos referindo à APOLLO OPERATIONS LTDA.</p>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section-header" id="sec-3">
+      <h2>3. Definições</h2>
+      <div class="section-count">28 definições</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">3.1</span>Para os fins destes Termos e Condições, aplicam-se as seguintes definições:</p>
+    </div>
+
+    <div class="definitions-grid">
+      <div class="def-card">
+        <div class="def-term">Afiliados</div>
+        <div class="def-desc">Pessoas físicas ou jurídicas que fazem publicidade para agente operador de apostas, mediante compensação, ainda que não financeira, atrelada a resultados, tais como o número de apostadores captados ou os valores depositados.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Aplicativos de Internet</div>
+        <div class="def-desc">Um conjunto de funcionalidades acessíveis por meio de um terminal conectado à Internet, incluindo portais de vídeo, redes sociais, mecanismos de pesquisa e plataformas para inteligência artificial ou publicidade programática.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Apostador</div>
+        <div class="def-desc">Um indivíduo (pessoa natural) que realiza uma aposta, um cliente.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Apostas</div>
+        <div class="def-desc">O ato de apostar uma determinada quantia com a expectativa de ganhar um prêmio.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Aposta aberta / em aberto</div>
+        <div class="def-desc">Uma aposta em um evento esportivo real ou em um evento de jogo virtual on-line que ainda não foi liquidada financeiramente pelo operador.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Autenticação</div>
+        <div class="def-desc">O processo de verificação de identidade para cadastro ou acesso do apostador ao sistema de apostas de quota fixa.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Canal eletrônico</div>
+        <div class="def-desc">Uma plataforma, que pode ser sítio eletrônico, aplicação de internet, ou ambas, de propriedade ou sob administração do agente operador de apostas, que viabiliza a realização de aposta por meio exclusivamente virtual.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Conheça seu Cliente (KYC)</div>
+        <div class="def-desc">O processo que seguimos para verificar a identidade de nossos usuários, o que envolve a captura, a atualização, o armazenamento e a comparação das informações que coletamos.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Conta gráfica</div>
+        <div class="def-desc">Uma conta virtual disponibilizada pela KTO em seu sistema de apostas, que permite que cada apostador gerencie suas apostas e recursos financeiros.</div>
+      </div>
+      <div class="def-card">
+        <div class="def-term">Conta inativa</div>
+        <div class="def-desc">Conta de apostador junto a agente operador de apostas de quota fixa que fica sem realizar apostas pelo prazo de 90 (noventa) dias.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section-header" id="sec-4">
+      <h2>4. Abertura de conta e verificação</h2>
+      <div class="section-count">12 cláusulas</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">4.1</span>Para acessar os serviços oferecidos pela KTO, é necessário abrir uma conta. Somente uma conta por pessoa é permitida. Se identificarmos que um apostador possui mais de uma conta, todas as contas poderão ser suspensas ou encerradas.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">4.2</span>Ao se registrar, você declara que: (a) é maior de 18 anos; (b) não se enquadra em nenhuma das categorias restritas definidas pela legislação brasileira; (c) está agindo em seu próprio nome e não em nome de terceiros; e (d) todas as informações fornecidas são verdadeiras, precisas e completas.</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-title">Categorias restritas</div>
+      <p>Conforme a Lei nº 14.790/2023, não são permitidos como apostadores: menores de 18 anos; pessoas com dependência ou vício em jogos; agentes públicos, dirigentes esportivos e atletas em competições apostadas; pessoas politicamente expostas, entre outras categorias definidas em regulamentação.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">4.3</span>O processo de verificação de identidade (KYC) poderá incluir a apresentação de documento de identidade com foto, comprovante de endereço, comprovante de titularidade de conta bancária e demais documentos solicitados pela KTO para cumprimento de suas obrigações regulatórias.</p>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section-header" id="sec-5">
+      <h2>5. Depósitos e saques</h2>
+      <div class="section-count">10 cláusulas</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">5.1</span>Todos os depósitos e saques devem ser realizados por meio de métodos de pagamento aceitos pela KTO e conforme as regras estabelecidas pela legislação aplicável. Os recursos devem ser transferidos a partir de uma conta cadastrada de titularidade do próprio apostador.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">5.2</span>Os saques serão processados exclusivamente para a conta bancária cadastrada em nome do apostador. A KTO poderá solicitar documentação adicional antes de processar qualquer saque, conforme suas obrigações regulatórias.</p>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section-header" id="sec-6">
+      <h2>6. Apostas esportivas</h2>
+      <div class="section-count">15 cláusulas</div>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">6.1</span>As apostas esportivas estão disponíveis em eventos esportivos reais e virtuais conforme listados na plataforma. As odds (cotações) são determinadas pela KTO e podem ser alteradas a qualquer momento antes da confirmação da aposta pelo apostador.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">6.2</span>Uma aposta é considerada aceita somente após a confirmação eletrônica pela plataforma e o registro na conta gráfica do apostador. A KTO reserva-se o direito de recusar qualquer aposta sem necessidade de justificação prévia.</p>
+    </div>
+
+    <!-- SECTION 7-12 placeholders -->
+    <div class="section-header" id="sec-7">
+      <h2>7. Jogos on-line</h2>
+      <div class="section-count">9 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">7.1</span>Os jogos on-line disponíveis na plataforma KTO são oferecidos por provedores licenciados e certificados conforme a regulamentação brasileira. Cada jogo possui suas próprias regras, odds e tabelas de pagamento, disponíveis na respectiva seção do jogo.</p>
+    </div>
+
+    <div class="section-header" id="sec-8">
+      <h2>8. Bônus e promoções</h2>
+      <div class="section-count">7 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">8.1</span>A KTO poderá, a seu exclusivo critério, oferecer bônus, promoções e ofertas especiais aos seus apostadores. Todas as promoções estão sujeitas a termos e condições específicos, que serão disponibilizados na página da respectiva promoção.</p>
+    </div>
+
+    <div class="section-header" id="sec-9">
+      <h2>9. Jogo responsável</h2>
+      <div class="section-count">11 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">9.1</span>A KTO está comprometida com o jogo responsável e oferece ferramentas para auxiliar os apostadores a manterem o controle sobre seus hábitos de jogo, incluindo limites de depósito, limites de aposta, períodos de pausa e autoexclusão.</p>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-title">Precisa de ajuda?</div>
+      <p>Se você ou alguém que você conhece estiver enfrentando dificuldades com jogos de azar, entre em contato com os canais de suporte da KTO ou visite nossa página de <a href="#">Jogo Responsável</a> para mais informações sobre ferramentas de autoexclusão e limites.</p>
+    </div>
+
+    <div class="section-header" id="sec-10">
+      <h2>10. Privacidade e proteção de dados</h2>
+      <div class="section-count">6 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">10.1</span>A KTO trata os dados pessoais de seus apostadores em conformidade com a Lei Geral de Proteção de Dados (LGPD) e demais normas aplicáveis. Para detalhes completos, consulte a nossa <a href="#">Política de Privacidade</a>.</p>
+    </div>
+
+    <div class="section-header" id="sec-11">
+      <h2>11. Propriedade intelectual</h2>
+      <div class="section-count">4 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">11.1</span>Todo o conteúdo disponível na plataforma KTO, incluindo textos, gráficos, logotipos, ícones, imagens, software e marcas registradas, é de propriedade da KTO ou de seus licenciadores e está protegido pelas leis de propriedade intelectual aplicáveis.</p>
+    </div>
+
+    <div class="section-header" id="sec-12">
+      <h2>12. Disposições gerais</h2>
+      <div class="section-count">8 cláusulas</div>
+    </div>
+    <div class="clause">
+      <p><span class="clause-number">12.1</span>A KTO reserva-se o direito de alterar estes Termos e Condições a qualquer momento, mediante notificação prévia aos apostadores através dos canais de comunicação disponíveis na plataforma. O uso continuado dos serviços após tais alterações constitui aceitação dos novos termos.</p>
+    </div>
+
+    <div class="clause">
+      <p><span class="clause-number">12.2</span>Estes Termos e Condições são regidos pelas leis da República Federativa do Brasil. Quaisquer disputas serão submetidas ao foro da comarca de Santa Cruz do Sul/RS, com exclusão de qualquer outro.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- BACK TO TOP BUTTON -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- MOBILE TOC -->
+<button class="mobile-toc-btn" id="mobileTocBtn" onclick="openMobileToc()">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  Seções
+</button>
+
+<div class="mobile-toc-overlay" id="mobileTocOverlay" onclick="closeMobileToc()"></div>
+<div class="mobile-toc-panel" id="mobileTocPanel">
+  <div class="toc-label" style="margin-bottom: 12px;">Ir para seção</div>
+  <ul class="toc-list" id="mobileTocList">
+    <li><a href="#sec-1" onclick="closeMobileToc()">1. Introdução</a></li>
+    <li><a href="#sec-2" onclick="closeMobileToc()">2. Sobre nós</a></li>
+    <li><a href="#sec-3" onclick="closeMobileToc()">3. Definições</a></li>
+    <li><a href="#sec-4" onclick="closeMobileToc()">4. Abertura de conta</a></li>
+    <li><a href="#sec-5" onclick="closeMobileToc()">5. Depósitos e saques</a></li>
+    <li><a href="#sec-6" onclick="closeMobileToc()">6. Apostas esportivas</a></li>
+    <li><a href="#sec-7" onclick="closeMobileToc()">7. Jogos on-line</a></li>
+    <li><a href="#sec-8" onclick="closeMobileToc()">8. Bônus e promoções</a></li>
+    <li><a href="#sec-9" onclick="closeMobileToc()">9. Jogo responsável</a></li>
+    <li><a href="#sec-10" onclick="closeMobileToc()">10. Privacidade</a></li>
+    <li><a href="#sec-11" onclick="closeMobileToc()">11. Propriedade intelectual</a></li>
+    <li><a href="#sec-12" onclick="closeMobileToc()">12. Disposições gerais</a></li>
+  </ul>
+</div>
+
+<script>
+  // Scroll-spy for TOC
+  const sections = document.querySelectorAll('.section-header');
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const progressFill = document.getElementById('progress-fill');
+  const progressText = document.getElementById('progress-text');
+  const backToTop = document.getElementById('backToTop');
+
+  function onScroll() {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.min(100, Math.round((scrollY / docHeight) * 100));
+
+    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressText) progressText.textContent = pct + '% lido';
+
+    backToTop.classList.toggle('visible', scrollY > 400);
+
+    let current = '';
+    sections.forEach(sec => {
+      if (sec.getBoundingClientRect().top <= 60) {
+        current = sec.id;
+      }
+    });
+
+    tocLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function openMobileToc() {
+    document.getElementById('mobileTocOverlay').style.display = 'block';
+    setTimeout(() => document.getElementById('mobileTocPanel').classList.add('open'), 10);
+  }
+
+  function closeMobileToc() {
+    document.getElementById('mobileTocPanel').classList.remove('open');
+    setTimeout(() => document.getElementById('mobileTocOverlay').style.display = 'none', 350);
+  }
+</script>
+
+</body>
+</html>
